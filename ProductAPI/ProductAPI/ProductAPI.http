@@ -1,0 +1,106 @@
+@ProductAPI_HostAddress = http://localhost:5119
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmYWNiMGQxNC05NzcxLTQzNDYtODcwMS1kYzkxMzU0NjE0ZTciLCJ1bmlxdWVfbmFtZSI6Ik1hcmlhIiwiZW1haWwiOiJtYXJAZXhhbXBsZS5jb20iLCJleHAiOjE3ODIyNjEwNzcsImlzcyI6IlByb2R1Y3RBUEkiLCJhdWQiOiJQcm9kdWN0QVBJIn0.Z6UgNOhdIsiIL5lS7Tbv7bXJcEbGdWFpNG53Gf1AOlo
+@id = E1598AA4-4D34-489B-887E-6328A4DA8861
+
+GET {{ProductAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###                           PRUEBAS PARA USUARIO (REGISTRAR, LOGIN)
+### Registro de usuario
+POST {{ProductAPI_HostAddress}}/api/auth/register
+Content-Type: application/json
+{
+  "username": "Maria",
+  "email": "mar@example.com",
+  "password": "mar123"
+}
+
+###
+
+### Login de usuario
+POST {{ProductAPI_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "Maria",
+  "password": "mar123"
+}
+
+###                           PRUEBAS PARA CREAR Y ACTUALIZAR PRODUCTOS
+
+### Crear producto (requiere token)
+POST {{ProductAPI_HostAddress}}/api/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "Name": "Monitor MSI",
+  "Description": "Monitor de alta calidad, ideal para juegos",
+  "Price": 725.00,
+  "State": false
+}
+
+###
+
+### Actualizar producto (requiere token)
+PUT {{ProductAPI_HostAddress}}/api/products/{{id}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "Name": "PC Gamer",
+  "Description": "PC potente para jugar los últimos títulos",
+  "Price": 2450.50,
+  "State": true
+}
+
+###                           PRUEBAS PARA PROBAR FILTROS EN PRODUCTOS
+
+### Obtener producto por Id (requiere token)
+GET {{ProductAPI_HostAddress}}/api/products/{{id}}
+Authorization: Bearer {{token}}
+
+###
+
+### Obtener productos sin filtros (paginación básica)
+GET {{ProductAPI_HostAddress}}/api/products?page=1&pageSize=5
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Obtener productos filtrados por búsqueda
+GET {{ProductAPI_HostAddress}}/api/products?search=Disco&page=1&pageSize=5
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Obtener productos filtrados por estado (solo activos)
+GET {{ProductAPI_HostAddress}}/api/products?State=false&page=1&pageSize=5
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Obtener productos filtrados por rango de precios
+GET {{ProductAPI_HostAddress}}/api/products?minPrice=10&maxPrice=1000&page=1&pageSize=5
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Obtener productos con ordenamiento dinámico (por precio descendente)
+GET {{ProductAPI_HostAddress}}/api/products?sortBy=Price&sortOrder=desc&page=1&pageSize=5
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Obtener productos con múltiples filtros combinados
+GET {{ProductAPI_HostAddress}}/api/products?search=Mouse&State=true&minPrice=10&maxPrice=800&sortBy=Name&sortOrder=asc&page=1&pageSize=5
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###                           PRUEBAS PARA ELIMINAR PRODUCTO Y GENERAR REPORTE
+
+### Descargar reporte PDF con filtros aplicados
+GET {{ProductAPI_HostAddress}}/api/products/report?search=PC&estado=true&minPrecio=500&maxPrecio=3500&sortBy=Name&sortOrder=asc&page=1&pageSize=5
+Authorization: Bearer {{token}}
+Accept: application/pdf
+
+### Eliminar producto (requiere token)
+DELETE {{ProductAPI_HostAddress}}/api/products/{{id}}
+Authorization: Bearer {{token}}
+
+###
